@@ -2,7 +2,7 @@
 
 <!-- anti-ai-lint: off. This file quotes weak captions as its subject. -->
 
-How the caption under a carousel is written here. `ai-tells.md` applies, and the person's own `studio/VOICE.md` wins any conflict.
+How the caption under a carousel is written here. `anti-ai-writing.md` applies, and the person's own `studio/VOICE.md` wins any conflict.
 
 The slides make the argument. The caption adds a second angle on it: the story behind the idea, the moment that prompted it, a question for the reader, or the personal stake. A reader who has swiped every slide still finds something new underneath.
 

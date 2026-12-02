@@ -14,7 +14,9 @@ export const HEIGHT = 1350;
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 // Non-ASCII characters become numeric entities, so the file survives any copy and paste.
 const ascii = (s) => s.replace(/[\u0080-\u{10FFFF}]/gu, (ch) => `&#${ch.codePointAt(0)};`);
-const rich = (s) => ascii(esc(s)).replace(/\*\*([^*\n]+)\*\*/g, '<b>$1</b>').replace(/\*\*/g, '');
+// A hyphenated word ("4-week", "follow-up") stays on one line, so a break never strands "4-".
+const keepWhole = (s) => s.replace(/[A-Za-z0-9]+(?:-[A-Za-z0-9]+)+/g, '<span class="nb">$&</span>');
+const rich = (s) => keepWhole(ascii(esc(s))).replace(/\*\*([^*\n]+)\*\*/g, '<b>$1</b>').replace(/\*\*/g, '');
 const paragraphs = (s) =>
   String(s)
     .split(/\n\s*\n/)
@@ -127,12 +129,16 @@ const CANDIDATES = {
     '/Applications/Chromium.app/Contents/MacOS/Chromium',
     '/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge',
     '/Applications/Brave Browser.app/Contents/MacOS/Brave Browser',
+    path.join(os.homedir(), 'Applications/Google Chrome.app/Contents/MacOS/Google Chrome'),
   ],
   win32: [
+    // Chrome installed for one user lands in the user's own app data folder.
+    path.join(process.env.LOCALAPPDATA || 'C:\\', 'Google\\Chrome\\Application\\chrome.exe'),
     'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
     'C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe',
     'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe',
     'C:\\Program Files\\Microsoft\\Edge\\Application\\msedge.exe',
+    'C:\\Program Files\\BraveSoftware\\Brave-Browser\\Application\\brave.exe',
   ],
   linux: ['google-chrome', 'google-chrome-stable', 'chromium', 'chromium-browser', 'microsoft-edge', 'brave-browser'],
 };
@@ -217,8 +223,12 @@ export async function render(id, { brand = loadBrand() } = {}) {
       }
       files.push(file);
     }
+    // Every slide on one image, so a person or an agent can look at the whole carousel at once.
+    const preview = path.join(dir, 'preview.png');
+    const n = carousel.slides.length;
+    await chrome(bin, [`--window-size=${48 + n * 336},${470}`, `--screenshot=${preview}`, url], profile);
     write(path.join(dir, '.fit.json'), JSON.stringify(fit) + '\n');
-    return { dir, files, fit };
+    return { dir, files, fit, preview };
   } finally {
     fs.rmSync(profile, { recursive: true, force: true });
   }

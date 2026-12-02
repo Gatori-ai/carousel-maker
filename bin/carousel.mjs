@@ -7,10 +7,13 @@ import * as store from '../src/store.mjs';
 
 const HELP = `Carousel Maker. Brought to you by Gatori.ai
 
-  carousel demo                          The page with a sample person and a canned writer
-  carousel serve [--port 4748]           The page for your own studio folder
+  carousel demo [--open]                 The page with a sample person and a canned writer
+  carousel serve [--port 4748] [--open]  The page for your own studio folder; --open opens it in your browser
   carousel init --name "Your Name" --handle yourhandle
                                          Create the studio folder
+  carousel brand [--theme night|paper|color] [--accent #rrggbb] [--photo file]
+               [--keyword WORD] [--promise "what they get"] [--hashtags 5]
+                                         Show or change the look and the call to action
   carousel new --topic "..." [--arc id]  Write one carousel and make its images
   carousel list                          Every carousel, newest first
   carousel show <id>                     One carousel as JSON
@@ -55,6 +58,14 @@ function made(r) {
 const [command, ...tail] = process.argv.slice(2);
 const { flags, rest } = args(tail);
 
+// Commands that work on one carousel say so plainly when the id is missing.
+const NEEDS_ID = ['show', 'check', 'render', 'revise', 'approve'];
+if (NEEDS_ID.includes(command) && !rest[0]) {
+  const recent = store.listCarousels().slice(0, 3).map((c) => `  ${c.id}`);
+  console.error(`Name the carousel: node bin/carousel.mjs ${command} <id>${recent.length ? `\nRecent carousels:\n${recent.join('\n')}` : '\nThere are no carousels yet. Make one with: node bin/carousel.mjs new --topic "..."'}`);
+  process.exit(1);
+}
+
 try {
   switch (command) {
     case 'demo': {
@@ -68,18 +79,49 @@ try {
       const { serve } = await import('../src/server.mjs');
       const { findChrome, render } = await import('../src/render.mjs');
       if (findChrome()) for (const c of store.listCarousels()) await render(c.id);
-      serve({ port: flags.port || 4749 });
+      serve({ port: flags.port || 4749, open: Boolean(flags.open) });
       break;
     }
     case 'serve': {
       const { serve } = await import('../src/server.mjs');
-      serve({ port: flags.port });
+      serve({ port: flags.port, open: Boolean(flags.open) });
       break;
     }
     case 'init': {
       const brand = store.init({ name: flags.name === true ? '' : flags.name, handle: flags.handle === true ? '' : flags.handle });
       print(`Studio folder: ${store.home()}`);
       print(brand.name ? `Set up for ${brand.name}${brand.handle ? ` (${brand.handle})` : ''}.` : 'Add your name with: carousel init --name "Your Name"');
+      break;
+    }
+    case 'brand': {
+      store.init();
+      const brand = store.loadBrand();
+      const val = (k) => (typeof flags[k] === 'string' ? flags[k].trim() : undefined);
+      if (val('theme') !== undefined) {
+        if (!store.themes().includes(val('theme'))) throw new Error(`--theme is one of: ${store.themes().join(', ')}.`);
+        brand.theme = val('theme');
+      }
+      if (val('accent') !== undefined) {
+        const hex = val('accent').startsWith('#') ? val('accent') : `#${val('accent')}`;
+        if (!/^#[0-9a-f]{6}$/i.test(hex)) throw new Error('--accent is a color written as #rrggbb, such as #1f5f4a.');
+        brand.accent = hex.toLowerCase();
+      }
+      if (val('photo') !== undefined) {
+        const file = val('photo');
+        if (file && !fs.existsSync(path.join(store.home(), file))) throw new Error(`Put the photo in ${store.home()} first, then name the file: --photo ${path.basename(file)}`);
+        brand.photo = file;
+      }
+      if (val('keyword') !== undefined) brand.cta.keyword = val('keyword').replace(/\s+/g, '').toUpperCase().slice(0, 40);
+      if (val('promise') !== undefined) brand.cta.promise = val('promise').slice(0, 200);
+      if (val('hashtags') !== undefined) {
+        const max = Number(val('hashtags'));
+        if (!Number.isInteger(max) || max < 0 || max > 30) throw new Error('--hashtags is a whole number from 0 to 30.');
+        brand.hashtags.max = max;
+      }
+      store.saveBrand(brand);
+      const { check } = await import('../src/check.mjs');
+      print({ name: brand.name, handle: brand.handle, theme: brand.theme, accent: brand.accent, photo: brand.photo, cta: brand.cta, hashtags: brand.hashtags });
+      for (const i of check({ slides: [], caption: 'x' }, { brand }).filter((x) => x.rule === 'brand')) print(i.message);
       break;
     }
     case 'new': {
@@ -112,7 +154,10 @@ try {
       store.saveCarousel(store.loadCarousel(rest[0]));
       const out = await render(rest[0]);
       print(`${out.files.length} images in ${out.dir}`);
-      findings(fitIssues(out.fit));
+      print(`All slides on one image: ${out.preview}`);
+      const fit = fitIssues(out.fit);
+      if (fit.length) findings(fit);
+      else print('Every slide fits at full size.');
       break;
     }
     case 'approve': {
@@ -120,11 +165,14 @@ try {
       print(`${approve(rest[0]).id} is approved.`);
       break;
     }
-    case 'remember':
+    case 'remember': {
+      const line = rest.join(' ').trim();
+      if (!line) throw new Error('Say the preference: node bin/carousel.mjs remember "Never use the word journey"');
       store.init();
-      store.remember(rest.join(' '));
+      store.remember(line);
       print(`Added to ${store.p.notes()}`);
       break;
+    }
     case 'arcs':
       for (const a of store.arcs()) print(`${a.id} (${a.slides} slides)\n  ${a.flow.join('\n  ')}`);
       break;

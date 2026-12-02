@@ -21,13 +21,13 @@ Work from the files. Everything you need is in this folder, and everything you l
 |---|---|---|
 | `studio/brand.json` | Name, handle, look, accent color, photo, comment keyword | They do, with your help |
 | `studio/context.md` | Who they are, who reads them, their subjects, their offer | They do, with your help |
-| `studio/VOICE.md` | Their voice rules. Optional. A file made by AI Copy Trainer works as it is | They bring it |
+| `studio/VOICE.md` | Their voice rules and sample writing. A file made by AI Copy Trainer works as it is | They bring it, or you start it in Setup step 5 |
 | `studio/notes.md` | Standing preferences learned from their edits | You |
 | `studio/ideas.md` | Their queue of carousel ideas | They do |
 | `studio/carousels/<id>/` | One carousel: `carousel.json`, `slide-01.png` and up, `caption.txt` | You |
 | `rules/carousel-craft.md` | Arcs, slide types, the hook, slide 2, the standard | Shipped with the project |
 | `rules/caption-craft.md` | How the caption is written | Shipped with the project |
-| `rules/ai-tells.md` | Habits that mark writing as machine-made. Always banned | Shipped with the project |
+| `rules/anti-ai-writing.md` | Habits that mark writing as machine-made. Always banned | Shipped with the project |
 
 ## When the person starts a session
 
@@ -40,16 +40,29 @@ Run `node bin/carousel.mjs status` (or look at the files, if you cannot run comm
 
 ## Setup (once)
 
-1. Ask their name and Instagram handle. Run `node bin/carousel.mjs init --name "<name>" --handle <handle>`.
+1. Ask their name and Instagram handle. Run `node bin/carousel.mjs init --name "<name>" --handle <handle>`. The handle works with or without the `@`.
 2. Interview them for `studio/context.md`. Ask one question at a time, in conversation: what they do, who reads them and the problem those readers have, the three to six subjects they post about, what they offer, anything a carousel should never claim. Write their answers into the file in their own words.
-3. Ask about the call to action. If people comment a keyword to get something from them, set `cta.keyword` and `cta.promise` in `studio/brand.json`. If they have no such resource yet, leave both empty.
-4. Pick the look with them: `theme` is `night` (black, heavy type), `paper` (cream, serif) or `color` (their accent as the background). `accent` is one `#rrggbb` color; take it from their site or logo when they have one. For a headshot in the corner of each slide, put the image file in `studio/` and set `photo` to its file name.
-5. Ask whether they have voice rules. A `VOICE.md` from AI Copy Trainer goes in `studio/`. Without one, ask for three captions or posts they wrote and are proud of, and write from those.
+3. Ask about the call to action. If people comment a keyword to get something from them, run `node bin/carousel.mjs brand --keyword <WORD> --promise "<what they get>"`. The promise is a short noun phrase, such as "my free 4-week starter plan"; the writer uses it on the last slide and in the caption. If they have no such resource yet, skip this step.
+4. Pick the look with them and set it with `node bin/carousel.mjs brand --theme <theme> --accent <#rrggbb>`. The theme is `night` (black, heavy type), `paper` (cream, serif) or `color` (their accent as the background). The accent is one color; take it from their site or logo when they have one. The command says so when the accent is hard to read on the theme. For a headshot beside their name on each slide, put the image file in `studio/` and add `--photo <file name>`.
+5. Ask whether they have voice rules. A `VOICE.md` from AI Copy Trainer goes in `studio/`. Without one, ask for three captions or posts they wrote and are proud of, and start `studio/VOICE.md` with them:
+
+   ```markdown
+   # Voice
+
+   ## Samples
+   - "<first caption, word for word>"
+   - "<second>"
+   - "<third>"
+
+   ## Allowed exceptions
+   ```
+
+   Every prompt reads this file. If a sample uses a habit from `rules/anti-ai-writing.md` (an exclamation mark, a "not X, Y" line), it is how they write: list the habit under "Allowed exceptions" so the check lets it through.
 6. Run **Make** once so they see their look and their voice together.
 
 ## Make
 
-1. Read `rules/carousel-craft.md`, `rules/caption-craft.md`, `rules/ai-tells.md`, `studio/context.md`, `studio/notes.md` and `studio/VOICE.md` (when present) before the first word.
+1. Read `rules/carousel-craft.md`, `rules/caption-craft.md`, `rules/anti-ai-writing.md`, `studio/context.md`, `studio/notes.md` and `studio/VOICE.md` (when present) before the first word.
 2. Get the idea. If it is too broad for one argument, ask for the angle. One carousel makes one argument.
 3. Plan the arc and show it before writing the slides:
 
@@ -82,8 +95,8 @@ Run `node bin/carousel.mjs status` (or look at the files, if you cannot run comm
 
    Types: `hook`, `context`, `body`, `statement`, `step`, `proof`, `cta`. `**Double asterisks**` mark the one or two key phrases on a slide. A blank line in `body` starts a new paragraph. A `step` slide gets its number drawn for it. The last slide draws the keyword from `brand.json` as a button; a `"keyword"` field on that slide replaces it for one carousel.
 6. Run `node bin/carousel.mjs check <id>` and fix every finding. Then read the slides once against "The standard" in `rules/carousel-craft.md`; the check covers only what a machine can test.
-7. Run `node bin/carousel.mjs render <id>`. It writes `slide-01.png` and up (1080 by 1350) and `caption.txt` into the carousel's folder, and reports any slide whose words had to shrink to fit. Shorten those slides and render again.
-8. Look at the images yourself before you show them. Then show them with the caption and tell the person where the folder is.
+7. Run `node bin/carousel.mjs render <id>`. It writes `slide-01.png` and up (1080 by 1350), `caption.txt` and `preview.png` (every slide on one image) into the carousel's folder. It ends with "Every slide fits at full size", or names each slide whose words had to shrink. Shorten those slides and render again.
+8. Open `preview.png` and look at every slide before you show them: line breaks, a word alone on a line, the emphasis. Then show them with the caption and tell the person where the folder is.
 
 The one-command path, when the person wants a draft with no conversation: `node bin/carousel.mjs new --topic "<idea>"`. It writes, checks, fixes what the check finds and renders. Leave out `--topic` and it takes the next open line of `studio/ideas.md`.
 
@@ -103,12 +116,13 @@ Never argue with an edit.
 
 ## The page
 
-`node bin/carousel.mjs serve` opens the same work as a page at http://localhost:4748: the brand form, a box for the next idea, every slide beside its text, the findings, the caption with a copy button, and the buttons that make the images. Offer it when they want to edit by hand.
+The person can double-click `Start Carousel Maker.command` (Mac) or `Start Carousel Maker.cmd` (Windows) in this folder. `node bin/carousel.mjs serve --open` does the same from a terminal and opens the same work as a page at http://localhost:4748: the brand form, a box for the next idea, every slide beside its text, the findings, the caption with a copy button, and the buttons that make the images. Offer it when they want to edit by hand.
 
 ## Boundaries
 
 - Post nothing. This project makes the images and the caption; the person posts them.
 - Use only facts from `studio/context.md` or from the person. Mark a missing fact as `[FILL IN: ...]`.
+- A claim about health, money, law or results that the context does not state goes to the person before the carousel is shown. Ask them to confirm it, or mark it `[FILL IN: ...]`.
 - Keep their context and carousels in this folder. Send them nowhere except the model that writes the slides.
 - Change the files in `rules/` only when they ask. Their own preferences belong in `studio/notes.md` and `studio/VOICE.md`.
 
@@ -120,7 +134,7 @@ Never argue with an edit.
 | `src/engine.mjs` | `make`, `revise`, `approve`, `status`. All prompts live here |
 | `src/store.mjs` | Every read and write of `studio/`. `normalize` gives every carousel one shape |
 | `src/check.mjs` | The mechanical check: structure, length, emphasis, keyword, caption, wording, fit |
-| `src/lint.mjs` | The wording check against `rules/ai-tells.json` and the person's own bans |
+| `src/lint.mjs` | The wording check against `rules/anti-ai-writing.json` and the person's own bans |
 | `src/render.mjs` | Builds `slides.html` and takes the images with the Chrome already on the computer |
 | `src/writer.mjs` | Sends a prompt to a model: a custom command, `claude`, `codex`, or the Claude API |
 | `src/server.mjs` | The local page's server and JSON routes. Listens on 127.0.0.1 only |
@@ -128,7 +142,7 @@ Never argue with an edit.
 | `templates/slides.css` | How a slide looks: the three themes, the type sizes, the fit scale |
 | `templates/fonts/` | The fonts drawn into the slides, with their licenses |
 | `templates/arcs.json`, `slide-types.json` | The arcs and the slide types, with word limits |
-| `rules/` | The craft and the AI tells, as prose and (for the tells) as data. Keep `ai-tells.md` and `.json` in step |
+| `rules/` | The craft and the anti-AI writing rules, as prose and (for the rules a string match can find) as data. Keep `anti-ai-writing.md` and `.json` in step, and in step with the same files in AI Copy Trainer. `ai-tells.md` only points to the new file |
 | `demo/` | A sample person and a canned writer for `carousel demo` |
 | `test/maker.test.mjs` | The store, the check, the slide HTML, the engine with a stand-in writer, the server |
 
@@ -137,7 +151,7 @@ Rules for changes:
 - Run `npm test` before and after. Every step in `engine.mjs` takes a `complete` function, so tests never call a model.
 - The base install has no dependencies. Keep it that way; the Claude API SDK is optional.
 - All text that reaches a slide passes through `rich()` in `render.mjs`, which escapes it. Keep it that way.
-- HTML files are ASCII with entities. Copy a reader sees follows `rules/ai-tells.md`.
+- HTML files are ASCII with entities. Copy a reader sees follows `rules/anti-ai-writing.md`.
 - The page's colors and type come from `web/ink.css`. Add no new colors there.
 - To try a change by hand without touching anyone's carousels: `node bin/carousel.mjs demo`, or set `CAROUSEL_HOME` to a scratch folder.
 - To add an arc or a slide type, add an entry to its JSON file in `templates/` and a line in `rules/carousel-craft.md`. To add a command, add a `case` in `bin/carousel.mjs` and a line in its help text, in `README.md` and in this file.

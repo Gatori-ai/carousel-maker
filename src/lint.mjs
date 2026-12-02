@@ -15,15 +15,22 @@ export function termsIn(bullets) {
   return out.filter(Boolean);
 }
 
+// Curly quotes become straight ones, so "here’s the thing" is caught like "here's the thing".
+export function straighten(text) {
+  return String(text)
+    .replace(/[\u2018\u2019]/g, "'")
+    .replace(/[\u201C\u201D]/g, '"');
+}
+
 export function loadTells() {
-  return JSON.parse(read(path.join(REPO, 'rules', 'ai-tells.json')));
+  return JSON.parse(read(path.join(REPO, 'rules', 'anti-ai-writing.json')));
 }
 
 export function lint(text, voice = voiceText()) {
   const tells = loadTells();
   const allowed = new Set(termsIn(sectionBullets('Allowed exceptions', voice)).map((t) => t.toLowerCase()));
   const found = [];
-  const body = String(text);
+  const body = straighten(text);
 
   for (const rule of tells.punctuation) {
     if (allowed.has(rule.id.toLowerCase())) continue;

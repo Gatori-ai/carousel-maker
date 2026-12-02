@@ -17,7 +17,11 @@ Carousel Maker turns one idea into an Instagram carousel. It plans the arc, writ
 
 ## Quick start
 
-You need Node 20 or later, and Chrome, Edge, Brave or Chromium for the images. Nothing gets installed.
+You need Node 20 or later (free at [nodejs.org](https://nodejs.org)), and Chrome, Edge, Brave or Chromium for the images. Nothing else gets installed.
+
+**Download it.** Press the green **Code** button on this page, then **Download ZIP**, and unzip it. Or clone it with git.
+
+**Start it with a double-click.** In the folder, double-click `Start Carousel Maker.command` on a Mac or `Start Carousel Maker.cmd` on Windows. The page opens in your browser. Keep the small window open while you use it. The first time, a Mac may say it cannot check the file: open System Settings, then Privacy & Security, and press **Open Anyway**.
 
 **Look around first, with a sample person and no AI account:**
 
@@ -36,10 +40,10 @@ The agent asks about you and your readers, sets up your look, and makes a first 
 **Use it on the local page.** You need one of Claude Code, Codex, or an Anthropic API key.
 
 ```
-node bin/carousel.mjs serve
+node bin/carousel.mjs serve --open
 ```
 
-Open http://localhost:4748. Fill in your brand once, type an idea, and press **New carousel**. Every slide sits beside its text, so you edit the words and see the slide change when you save.
+The page opens at http://localhost:4748 (the double-click file does the same). Fill in your brand once, type an idea, and press **New carousel**. Every slide sits beside its text, so you edit the words and see the slide change when you save.
 
 **Use it from the command line:**
 
@@ -58,6 +62,7 @@ Each carousel is one folder in `studio/carousels/`:
   caption.txt                     the caption and hashtags, ready to paste
   carousel.json                   the words, to edit and draw again
   slides.html                     every slide on one page
+  preview.png                     every slide on one image, to check at a glance
 ```
 
 Upload the images to Instagram in order and paste the caption. Carousel Maker posts nothing by itself.
@@ -76,7 +81,7 @@ The craft behind steps 1, 2 and 5 is written down in [rules/carousel-craft.md](r
 
 <p align="center"><img src="assets/looks.png" alt="The same hook slide in three looks: night, paper and color." width="100%"></p>
 
-Three looks, set as `theme` in `studio/brand.json`: `night`, `paper` and `color`. `accent` is one color of your own. Put a headshot in `studio/` and name it under `photo` to replace the initial in the corner. To change sizes, spacing or fonts, edit [templates/slides.css](templates/slides.css).
+Three looks: `night`, `paper` and `color`. The accent is one color of your own. Set both on the page, or with `node bin/carousel.mjs brand --theme paper --accent "#1f5f4a"`. To show your headshot in place of the initial, put the image in `studio/` and add `--photo headshot.jpg`. To change sizes, spacing or fonts, edit [templates/slides.css](templates/slides.css).
 
 ## Your voice
 
@@ -89,12 +94,13 @@ For slides that sound like you, add voice rules as `studio/VOICE.md`. [AI Copy T
 | Command | What it does |
 |---|---|
 | `node bin/carousel.mjs demo` | The page with a sample person and a canned writer |
-| `node bin/carousel.mjs serve` | The page for your own studio folder |
+| `node bin/carousel.mjs serve --open` | The page for your own studio folder, opened in your browser |
 | `node bin/carousel.mjs init --name "Your Name" --handle yourhandle` | Create the `studio/` folder |
+| `node bin/carousel.mjs brand --theme paper --accent "#1f5f4a" --keyword PLAN --promise "my free plan"` | Show or change the look and the call to action. Leave the options out to see what is set |
 | `node bin/carousel.mjs new --topic "..." --arc belief-shift` | Write one carousel and make its images. Without `--topic` it takes the next line of `studio/ideas.md` |
 | `node bin/carousel.mjs list` and `show <id>` | See carousels |
 | `node bin/carousel.mjs check <id>` | The findings for one carousel |
-| `node bin/carousel.mjs render <id>` | Make the images from `carousel.json` |
+| `node bin/carousel.mjs render <id>` | Make the images and `preview.png` from `carousel.json` |
 | `node bin/carousel.mjs revise <id> --note "..."` | Rewrite from a note. Add `--remember` to keep the note for every carousel |
 | `node bin/carousel.mjs approve <id>` | Mark a carousel as ready or posted |
 | `node bin/carousel.mjs remember "..."` | Add a standing preference to `studio/notes.md` |
@@ -127,11 +133,12 @@ The page listens on your own computer only. Your context goes to the model that 
 
 ```
 AGENTS.md         instructions for an AI agent (CLAUDE.md points to it)
+Start Carousel Maker.command / .cmd   double-click to open the page (Mac / Windows)
 bin/carousel.mjs  the command line
 src/              engine (the steps and prompts), store (files), check and lint,
                   render (slides to images), writer (models), server (the page)
 web/              the page and the Gatori Ink styles
-rules/            the carousel craft, the caption craft, the list of AI tells
+rules/            the carousel craft, the caption craft, the anti-AI writing rules
 templates/        how a slide looks, the fonts, the arcs, starting files
 demo/             the sample person and canned writer behind "carousel demo"
 assets/           banners and README images

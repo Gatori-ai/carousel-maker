@@ -2,7 +2,7 @@
 
 <!-- anti-ai-lint: off. This file quotes weak hooks and banned patterns as its subject. -->
 
-How a carousel is planned and written here. Read this before the first word. `ai-tells.md` applies to every slide, and the person's own `studio/VOICE.md` wins any conflict.
+How a carousel is planned and written here. Read this before the first word. `anti-ai-writing.md` applies to every slide, and the person's own `studio/VOICE.md` wins any conflict.
 
 A carousel makes one argument. The reader arrives with a problem and leaves seeing it more clearly, and every slide moves that argument forward by one step.
 
@@ -18,7 +18,7 @@ A carousel is ready when all of these hold.
 - **A slide worth saving.** At least one slide is useful enough to screenshot.
 - **Call to action.** The last slide asks for one action, and that action is the obvious next step.
 - **Caption.** It adds a second angle. See `caption-craft.md`.
-- **Wording.** Nothing from `ai-tells.md`.
+- **Wording.** Nothing from `anti-ai-writing.md`.
 
 `node bin/carousel.mjs check <id>` tests what a machine can test: slide count, length, emphasis, the opening of slide 2, the keyword, the caption against the slides, and the wording. The hook, the voice and the flow need a reader.
 

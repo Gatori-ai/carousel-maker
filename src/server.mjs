@@ -1,4 +1,5 @@
 // The local page. Listens on 127.0.0.1 only.
+import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
@@ -151,21 +152,50 @@ export function createServer({ complete } = {}) {
   });
 }
 
-export function serve({ port } = {}) {
+// Opens the page in the default browser. Failure is harmless: the address is printed.
+function openBrowser(url) {
+  const [cmd, args] =
+    process.platform === 'darwin' ? ['open', [url]]
+      : process.platform === 'win32' ? ['cmd', ['/c', 'start', '', url]]
+        : ['xdg-open', [url]];
+  try {
+    spawn(cmd, args, { stdio: 'ignore', detached: true }).on('error', () => {}).unref();
+  } catch {}
+}
+
+// Is Carousel Maker already answering on this port? A second double-click then opens that page.
+async function ours(url) {
+  try {
+    const r = await fetch(`${url}api/state`, { signal: AbortSignal.timeout(2000) });
+    return r.ok && 'brand' in (await r.json());
+  } catch {
+    return false;
+  }
+}
+
+export function serve({ port, open = false } = {}) {
   const brand = store.loadBrand();
   const usePort = Number(port || process.env.PORT || brand.port);
+  const url = `http://localhost:${usePort}/`;
   store.init();
   const server = createServer();
   server.requestTimeout = 0;
   server.headersTimeout = 60_000;
   server.timeout = 0;
   server.listen(usePort, '127.0.0.1', () => {
-    console.log(`Carousel Maker is at http://localhost:${usePort}/`);
+    console.log(`Carousel Maker is at ${url}`);
     console.log(`Studio folder: ${store.home()}`);
     if (!findChrome()) console.log('No Chrome, Edge, Brave or Chromium found: the page previews slides, and images need one of them.');
+    console.log('Keep this window open while you use the page. Press Ctrl+C to stop.');
+    if (open) openBrowser(url);
   });
-  server.on('error', (e) => {
-    console.error(e.code === 'EADDRINUSE' ? `Port ${usePort} is taken. Run: carousel serve --port <other>` : e.message);
+  server.on('error', async (e) => {
+    if (e.code === 'EADDRINUSE' && (await ours(url))) {
+      console.log(`Carousel Maker is already running at ${url}`);
+      if (open) openBrowser(url);
+      process.exit(0);
+    }
+    console.error(e.code === 'EADDRINUSE' ? `Port ${usePort} is taken. Run: node bin/carousel.mjs serve --port <other>` : e.message);
     process.exit(1);
   });
   return server;

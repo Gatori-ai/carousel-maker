@@ -39,7 +39,7 @@ function background(brand) {
   return [
     `<craft>\n${rule('carousel-craft.md')}\n</craft>`,
     `<caption_craft>\n${rule('caption-craft.md')}\n</caption_craft>`,
-    `<ai_tells>\n${rule('ai-tells.md')}\n</ai_tells>`,
+    `<anti_ai_writing>\n${rule('anti-ai-writing.md')}\n</anti_ai_writing>`,
     `<context>\n${read(p.context()) || '(empty)'}\n</context>`,
     voice.trim() ? `<voice_rules>\n${voice}\n</voice_rules>` : '',
     read(p.notes()).trim() ? `<standing_notes>\n${read(p.notes())}\n</standing_notes>` : '',

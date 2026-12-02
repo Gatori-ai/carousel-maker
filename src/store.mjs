@@ -19,7 +19,8 @@ export const p = {
 
 export function read(file) {
   try {
-    return fs.readFileSync(file, 'utf8');
+    // Windows checkouts and editors may write CRLF; every parser here expects LF.
+    return fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n');
   } catch {
     return '';
   }
@@ -139,7 +140,11 @@ export function newId(topic, date = new Date()) {
   return id;
 }
 
-const str = (v, max) => (typeof v === 'string' ? v.replace(/\r\n/g, '\n').trim().slice(0, max) : '');
+// Curly quotes become straight ones here, as rules/anti-ai-writing.md asks.
+const str = (v, max) =>
+  typeof v === 'string'
+    ? v.replace(/\r\n/g, '\n').replace(/[\u2018\u2019]/g, "'").replace(/[\u201C\u201D]/g, '"').trim().slice(0, max)
+    : '';
 
 // Whatever comes in (a model's answer, the page, a hand-written file) leaves in one shape.
 export function normalize(input) {

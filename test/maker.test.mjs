@@ -106,6 +106,19 @@ test('the wording check catches AI tells and respects the person\'s own rules', 
   assert.ok(check(store.normalize(c)).some((i) => i.slide === 2 && i.rule === 'wording'));
 });
 
+test('curly quotes are straightened, so a curly tell is still caught', () => {
+  assert.ok(lint('Here\u2019s the thing about clay.', '').some((f) => f.term === "here's the thing"));
+  const c = store.normalize({ slides: [{ type: 'hook', headline: 'It\u2019s \u201Cdone\u201D', body: '' }] });
+  assert.equal(c.slides[0].headline, 'It\'s "done"');
+});
+
+test('a hyphenated word stays whole on a slide', () => {
+  const c = store.normalize({ slides: [{ type: 'cta', headline: 'Want my free **4-week plan**?', body: 'A follow-up comes next.' }] });
+  const html = buildHtml(c, store.loadBrand());
+  assert.ok(html.includes('<b><span class="nb">4-week</span> plan</b>'));
+  assert.ok(html.includes('<span class="nb">follow-up</span>'));
+});
+
 test('a missing fact and a weak accent color are reported', () => {
   const c = good();
   c.slides[4].body = '[FILL IN: how many flops]';
@@ -219,6 +232,8 @@ test('render makes one 1080 x 1350 image per slide', { skip: findChrome() ? fals
   assert.equal(out.files.length, 6);
   for (const f of out.files) assert.deepEqual(pngSize(f), { width: 1080, height: 1350 });
   assert.equal(out.fit.length, 6);
+  assert.ok(fs.existsSync(out.preview), 'preview.png');
+  assert.ok(pngSize(out.preview).width > 2000);
   assert.ok(out.fit.every((f) => !f.over));
   const long = good();
   long.slides[3].body = 'Slice the flop from rim to base and look closely at the wall. '.repeat(14);

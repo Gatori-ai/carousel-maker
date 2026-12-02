@@ -45,6 +45,7 @@ body { padding: 24px; font-size: 0; }
 .b p + p { margin-top: .7em; }
 .h b { color: var(--em); font-weight: inherit; }
 .b b { color: var(--em); font-weight: 700; }
+.nb { white-space: nowrap; }
 
 .hook { --hs: 104px; }
 .statement { --hs: 96px; }
