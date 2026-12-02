@@ -3,4 +3,4 @@ node_modules/
 *.tmp-*
 
 # Your brand, your context and your carousels. A fork of a public repository is public.
-/studio/
+/studio
