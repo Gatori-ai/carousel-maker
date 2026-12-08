@@ -2,5 +2,5 @@
 
 Standing preferences learned from your edits. Every carousel is written with these in view.
 
-- Say "flop" for a collapsed pot. Never "failure".
+- Say "the long exhale". Never "deep breathing".
 - Numbers as digits on proof slides.

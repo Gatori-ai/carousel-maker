@@ -1,9 +1,9 @@
 {
   "name": "Maya Okafor",
   "handle": "@maya.sample",
-  "theme": "night",
-  "accent": "#e0553a",
+  "theme": "paper",
+  "accent": "#c2643d",
   "photo": "",
-  "cta": { "keyword": "WEDGE", "promise": "the six-week beginner plan" },
+  "cta": { "keyword": "EXHALE", "promise": "the free five-day breath challenge" },
   "hashtags": { "max": 5 }
 }

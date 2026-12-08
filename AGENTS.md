@@ -77,28 +77,28 @@ Run `node bin/carousel.mjs status` (or look at the files, if you cannot run comm
 
    ```
    ARC: belief-shift, 7 slides
-   HOOK: "Your first twenty bowls are supposed to collapse."
+   HOOK: "Your first ten slow breaths are supposed to feel strange."
    1. Hook: the belief, turned over
    2. Context: who quits and when
    ...
-   7. Call to action: comment WEDGE
+   7. Call to action: comment EXHALE
    ```
 
    Go on when they approve it or change it.
 4. Write the slides, then the caption. The caption comes second because it adds the angle the slides left open.
-5. Save the carousel as `studio/carousels/<id>/carousel.json`. The id is the folder name: today's date and a few words, lowercase with hyphens, such as `2026-11-24-first-twenty-bowls`. The shape:
+5. Save the carousel as `studio/carousels/<id>/carousel.json`. The id is the folder name: today's date and a few words, lowercase with hyphens, such as `2026-11-24-first-ten-breaths`. The shape:
 
    ```json
    {
-     "topic": "Your first twenty bowls are supposed to collapse",
+     "topic": "Your first ten slow breaths are supposed to feel strange",
      "arc": "belief-shift",
      "slides": [
-       { "type": "hook", "headline": "Your first twenty bowls are supposed to **collapse**.", "body": "" },
-       { "type": "step", "headline": "Cut it in half", "body": "Take a wire and slice the flop from rim to base." },
-       { "type": "cta", "headline": "Want the six-week beginner plan?", "body": "Comment the word below and I will send it to you." }
+       { "type": "hook", "headline": "Your first ten slow breaths are supposed to feel **strange**.", "body": "" },
+       { "type": "step", "headline": "Make the exhale longer", "body": "Breathe in for four and out for six." },
+       { "type": "cta", "headline": "Want the free five-day breath challenge?", "body": "Comment the word below and I will send it to you." }
      ],
      "caption": "...",
-     "hashtags": ["pottery", "wheelthrowing"]
+     "hashtags": ["breathwork", "nervoussystem"]
    }
    ```
 

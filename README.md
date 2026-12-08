@@ -25,7 +25,7 @@ You need Node 20 or later (free at [nodejs.org](https://nodejs.org)), and Chrome
 
 Your assistant puts the folder on your computer, checks for Node and a browser, and opens the page. Nothing to download or unzip.
 
-**Look around first, with a sample person and no AI account:**
+**Look around first, with a sample person (Maya Okafor, a made-up breathwork coach) and no AI account:**
 
 ```
 node bin/carousel.mjs demo
@@ -51,7 +51,7 @@ The page opens at http://localhost:4748 (the double-click file does the same). F
 
 ```
 node bin/carousel.mjs init --name "Your Name" --handle yourhandle
-node bin/carousel.mjs new --topic "Why your first twenty bowls are supposed to collapse"
+node bin/carousel.mjs new --topic "Why your first ten slow breaths are supposed to feel strange"
 ```
 
 ## What you get
@@ -59,7 +59,7 @@ node bin/carousel.mjs new --topic "Why your first twenty bowls are supposed to c
 Each carousel is one folder in `studio/carousels/`:
 
 ```
-2026-11-24-first-twenty-bowls/
+2026-11-24-first-ten-breaths/
   slide-01.png ... slide-07.png   1080 x 1350, Instagram's 4:5
   caption.txt                     the caption and hashtags, ready to paste
   carousel.json                   the words, to edit and draw again

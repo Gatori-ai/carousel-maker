@@ -8,20 +8,20 @@ process.stdin.on('end', () => {
   const idea = (prompt.match(/^The idea: (.+)$/m) || [])[1] || '';
   const rewrite = prompt.startsWith('Rewrite this carousel');
   const carousel = {
-    topic: idea || 'What a home pottery setup costs in the first year',
+    topic: idea || 'Three breaths before a hard conversation',
     arc: 'step-by-step',
     slides: [
-      { type: 'hook', headline: rewrite ? 'You can start throwing at home for less than **one class term**.' : 'A home pottery setup costs less than you think.', body: '' },
-      { type: 'context', headline: 'People price a kiln first and give up.', body: 'A kiln comes last. For the first year your studio can fire your pots for you.' },
-      { type: 'step', headline: 'A used wheel', body: 'Look for one a school or a studio is replacing. It will be ugly and it will run for **twenty more years**.' },
-      { type: 'step', headline: 'One bag of clay', body: 'A single bag is around forty bowls, counting the flops you wedge back in.' },
-      { type: 'step', headline: 'Six tools', body: 'A wire, a sponge, a rib, a needle, a trimming loop and a bucket. Everything else can wait.' },
-      { type: 'proof', headline: 'My own first setup', body: 'It lived in a corner of the garage on a **shower curtain**. I threw there for 14 months before I bought anything else.' },
-      { type: 'cta', headline: 'Want the six-week beginner plan?', body: 'Comment the word below and I will send it to you.' },
+      { type: 'hook', headline: rewrite ? 'Two minutes in **the hallway** can steady a hard conversation.' : 'Three breaths can steady you before a hard conversation.', body: '' },
+      { type: 'context', headline: 'People wait until the talk has started.', body: 'By then your heart is already racing. The breathing works best in the minute before you walk in.' },
+      { type: 'step', headline: 'One physiological sigh', body: 'Two short breaths in through the nose, then one long breath out through the mouth. It takes **about ten seconds**.' },
+      { type: 'step', headline: 'One box breath', body: 'In for four, hold for four, out for four, hold for four. Count on your fingers under the table.' },
+      { type: 'step', headline: 'One long exhale', body: 'In for four, out for eight. Then open the door.' },
+      { type: 'proof', headline: 'My own first try', body: 'I did all three in my car before I asked my first client to pay me. I said the number **without rushing it**.' },
+      { type: 'cta', headline: 'Want the free five-day breath challenge?', body: 'Comment the word below and I will send it to you.' },
     ],
     caption:
-      'A student asked me last Tuesday whether she needed a spare room before she could practice at home.\n\nI showed her a photo of my garage corner. A wheel, a bucket and a shower curtain on the floor.\n\nComment WEDGE and I will send you the plan I hand every beginner on night one.',
-    hashtags: ['pottery', 'wheelthrowing', 'homestudio'],
+      'A nurse in my last challenge asked whether she needed a quiet room to practice.\n\nShe does her three breaths in the supply cupboard between patients. Door shut, lights on, ninety seconds.\n\nComment EXHALE and I will send you the five-day challenge.',
+    hashtags: ['breathwork', 'boxbreathing', 'nervoussystem'],
   };
   process.stdout.write(JSON.stringify(carousel, null, 2));
 });
