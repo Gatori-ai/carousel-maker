@@ -19,9 +19,11 @@ Carousel Maker turns one idea into an Instagram carousel. It plans the arc, writ
 
 You need Node 20 or later (free at [nodejs.org](https://nodejs.org)), and Chrome, Edge, Brave or Chromium for the images. Nothing else gets installed.
 
-**Download it.** Press the green **Code** button on this page, then **Download ZIP**, and unzip it. Or clone it with git.
+**Give your assistant the link.** Open Claude Code, Codex, Cursor or any AI assistant that can run commands, and say:
 
-**Start it with a double-click.** In the folder, double-click `Start Carousel Maker.command` on a Mac or `Start Carousel Maker.cmd` on Windows. The page opens in your browser. Keep the small window open while you use it. The first time, a Mac may say it cannot check the file: open System Settings, then Privacy & Security, and press **Open Anyway**.
+> Set up github.com/Gatori-ai/carousel-maker for me and start.
+
+Your assistant puts the folder on your computer, checks for Node and a browser, and opens the page. Nothing to download or unzip.
 
 **Look around first, with a sample person and no AI account:**
 

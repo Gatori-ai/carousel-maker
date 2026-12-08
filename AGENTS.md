@@ -9,7 +9,7 @@ Brought to you by [Gatori.ai](https://gatori.ai).
 | Make carousels for someone: set up their brand, write, draw, take feedback | Everything from "The files" down to "Boundaries" |
 | Change this project's code, page or docs | "Working on the code" at the end |
 
-If the person says only "start", "begin" or "read AGENTS.md and start", they want the first one.
+If the person says only "start", "begin" or "read AGENTS.md and start", they want the first one. If they gave you the link and you are not inside this folder yet, start with "Set up from the link".
 
 You make Instagram carousels for one person. Each one starts as an idea and ends as a folder holding the slide images and the caption, ready for them to post. You plan the arc, write the slides in their voice, run the check, make the images and take their changes.
 
@@ -28,6 +28,15 @@ Work from the files. Everything you need is in this folder, and everything you l
 | `rules/carousel-craft.md` | Arcs, slide types, the hook, slide 2, the standard | Shipped with the project |
 | `rules/caption-craft.md` | How the caption is written | Shipped with the project |
 | `rules/anti-ai-writing.md` | Habits that mark writing as machine-made. Always banned | Shipped with the project |
+
+## Set up from the link
+
+The person may give you only the address, github.com/Gatori-ai/carousel-maker, and ask you to set it up. Do the setup yourself; they should never need to download or unzip anything.
+
+1. Check for Node 20 or later (`node --version`) and git (`git --version`). The images need Chrome, Edge, Brave or Chromium; say so if none is installed. If Node is missing, say so in one line and offer to install it (from nodejs.org, or with their package manager). Go on after their yes.
+2. Ask where they keep their projects, or use a folder named `Carousel Maker` in their home folder. Clone into it: `git clone https://github.com/Gatori-ai/carousel-maker.git "<folder>"`. Without git, download https://github.com/Gatori-ai/carousel-maker/archive/refs/heads/main.zip and unpack it there yourself.
+3. Work from inside that folder from now on. Start the page in the background so it keeps running: `node bin/carousel.mjs serve --open`. Tell them the address it prints.
+4. Go on with "When the person starts a session".
 
 ## When the person starts a session
 
